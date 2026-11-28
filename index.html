@@ -215,6 +215,11 @@ textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px rgba(0,194,203,.15)}
 select option{background:#111}
 .form-note{font-size:13px;color:var(--dim)}
+.checks{border:0;padding:0;margin:0;min-width:0}
+.checks legend{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px;padding:0}
+.checks .opt{font-weight:400;color:var(--dim)}
+.checks label{display:flex;align-items:center;gap:10px;font-weight:400;color:var(--text);margin-bottom:6px;font-size:15px;cursor:pointer}
+.checks input{width:auto;min-height:0;accent-color:var(--brand)}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px}}
 
 footer{border-top:1px solid var(--line);padding:36px 0;color:var(--dim);font-size:14px}
@@ -639,13 +644,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
           </div>
           <form id="contactForm" novalidate>
             <div><label for="f-name">Your name *</label><input id="f-name" name="name" autocomplete="name" required></div>
-            <div><label for="f-scope">Project scope</label>
-              <select id="f-scope" name="scope">
-                <option>Brand Strategy & Identity</option><option>Brand Identity Only</option><option>Web Design / Digital</option><option>Packaging</option><option>Consulting / Advisory</option><option>Other</option>
-              </select></div>
-            <div><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required placeholder="Tell me about your brand and goals"></textarea></div>
+            <fieldset class="checks"><legend>What do you need? <span class="opt">Tick all that apply</span></legend>
+              <label><input type="checkbox" name="scope" value="Brand Strategy"> Brand Strategy</label>
+              <label><input type="checkbox" name="scope" value="Brand Identity"> Brand Identity</label>
+              <label><input type="checkbox" name="scope" value="Digital Presence (website)"> Digital Presence (website)</label>
+              <label><input type="checkbox" name="scope" value="Packaging"> Packaging</label>
+              <label><input type="checkbox" name="scope" value="Not sure yet"> Not sure yet</label>
+            </fieldset>
+            <div><label for="f-msg">Message *</label><textarea id="f-msg" name="message" required aria-describedby="f-msg-help" placeholder="Tell me about your brand and goals"></textarea><p class="form-note" id="f-msg-help" style="margin-top:6px">A few lines is enough: what the business does, what you want to change, and any date you are working to.</p></div>
             <button class="btn btn-primary" type="submit" style="align-self:flex-start">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <p class="form-note" id="formNote" role="status" aria-live="polite">Opens your email app with the details filled in.</p>
+            <p class="form-note" id="formNote" role="status" aria-live="polite">Opens your email app with the details filled in. Prefer WhatsApp? Message +966 56 003 8357.</p>
           </form>
         </div>
       </div>
@@ -688,8 +696,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     e.preventDefault();
     const name = form.name.value.trim(), msg = form.message.value.trim();
     if (!name || !msg) { note.textContent = 'Please add your name and a short message.'; note.style.color = '#ff8a8a'; (name ? form.message : form.name).focus(); return; }
-    const subject = `New project inquiry — ${form.scope.value}`;
-    const body = `Name: ${name}\nScope: ${form.scope.value}\n\n${msg}`;
+    const scope = [...form.querySelectorAll('input[name="scope"]:checked')].map(i => i.value).join(', ') || 'Not sure yet';
+    const subject = `New project inquiry — ${scope}`;
+    const body = `Name: ${name}\nScope: ${scope}\n\n${msg}`;
     location.href = `mailto:hello@picksil.co?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     note.style.color = ''; note.textContent = 'Opening your email app…';
   });

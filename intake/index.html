@@ -52,6 +52,10 @@ input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid v
 .slider .end.r{text-align:right}
 .slider .end.ar{direction:rtl}
 .slider output{font-weight:700;color:var(--accent);min-width:2ch;text-align:center}
+.slider output.unset{color:var(--muted)}
+.skip{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:2px 0 14px}
+.skip input{accent-color:var(--accent)}
+.slider-pair{display:inline}
 .preview{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:8px}
 .preview p{font-size:18px;line-height:1.55}
 .preview .fill{color:var(--accent);font-weight:700}
@@ -208,12 +212,15 @@ footer{color:var(--muted);font-size:13px;text-align:center}
       </div>
       <div class="field">
         <div class="bi"><span class="legend" lang="en">Move each slider to where your brand sits.</span><span class="label-ar">حرّك كل مؤشر إلى المكان الذي تقع فيه علامتك.</span></div>
-        <div class="slider"><span class="end" lang="en">Formal</span><output for="t1">3</output><span class="end r ar">رسمي</span></div>
+        <div class="slider"><span class="end"><span lang="en">Formal</span> · <span lang="ar" dir="rtl">رسمي</span></span><output for="t1" class="unset">–</output><span class="end r"><span lang="en">Casual</span> · <span lang="ar" dir="rtl">غير رسمي</span></span></div>
         <input type="range" id="t1" name="t1" min="1" max="5" value="3" aria-label="Formal to casual">
-        <div class="slider"><span class="end" lang="en">Serious</span><output for="t2">3</output><span class="end r ar">جاد</span></div>
+        <label class="skip"><input type="checkbox" id="t1-skip" checked><span lang="en">Not sure / skip</span> · <span lang="ar" dir="rtl">لست متأكداً / تخطَّ</span></label>
+        <div class="slider"><span class="end"><span lang="en">Serious</span> · <span lang="ar" dir="rtl">جاد</span></span><output for="t2" class="unset">–</output><span class="end r"><span lang="en">Playful</span> · <span lang="ar" dir="rtl">مرح</span></span></div>
         <input type="range" id="t2" name="t2" min="1" max="5" value="3" aria-label="Serious to playful">
-        <div class="slider"><span class="end" lang="en">Premium</span><output for="t3">3</output><span class="end r ar">فاخر</span></div>
+        <label class="skip"><input type="checkbox" id="t2-skip" checked><span lang="en">Not sure / skip</span> · <span lang="ar" dir="rtl">لست متأكداً / تخطَّ</span></label>
+        <div class="slider"><span class="end"><span lang="en">Premium</span> · <span lang="ar" dir="rtl">فاخر</span></span><output for="t3" class="unset">–</output><span class="end r"><span lang="en">Accessible</span> · <span lang="ar" dir="rtl">في المتناول</span></span></div>
         <input type="range" id="t3" name="t3" min="1" max="5" value="3" aria-label="Premium to accessible">
+        <label class="skip"><input type="checkbox" id="t3-skip" checked><span lang="en">Not sure / skip</span> · <span lang="ar" dir="rtl">لست متأكداً / تخطَّ</span></label>
       </div>
       <div class="two">
         <div class="field">
@@ -310,7 +317,7 @@ footer{color:var(--muted);font-size:13px;text-align:center}
   var seriousTone = ['very serious','serious','balanced','playful','very playful'];
   var premium = ['luxury','premium','balanced','accessible','very accessible'];
 
-  // Client name comes from the link, e.g. intake/?client=Loly%20Pure. Shown as text only.
+  // Client name comes from the link, e.g. intake/?client=Lolly%20Pure. Shown as text only.
   var client = '';
   try { client = (new URLSearchParams(location.search).get('client') || '').replace(/\s+/g, ' ').trim().slice(0, 60); } catch(_) {}
   var clientLine = document.getElementById('clientLine');
@@ -321,7 +328,7 @@ footer{color:var(--muted);font-size:13px;text-align:center}
   // Client logos, keyed by lowercase client name. Only known clients get a logo band.
   var logos = { 'lolly pure': 'lolly-pure-logo.svg' };
   var band = document.getElementById('clientBand');
-  var logoKey = client.toLowerCase();
+  var logoKey = client.toLowerCase().replace(/\bloly\b/, 'lolly'); // tolerate the Loly / Lolly spelling
   if (logoKey && logos[logoKey] && band) {
     var logoImg = document.getElementById('clientLogo');
     logoImg.src = logos[logoKey];
@@ -340,9 +347,15 @@ footer{color:var(--muted);font-size:13px;text-align:center}
     document.querySelectorAll('[data-out]').forEach(function(el){ el.textContent = map[el.getAttribute('data-out')]; });
   }
   form.addEventListener('input', function(e){
-    if (e.target.id === 't1' || e.target.id === 't2' || e.target.id === 't3') {
-      var n = e.target.value, o = document.querySelector('output[for="' + e.target.id + '"]');
-      if (o) o.textContent = n;
+    if (/^t[123]$/.test(e.target.id)) {
+      var o = document.querySelector('output[for="' + e.target.id + '"]');
+      document.getElementById(e.target.id + '-skip').checked = false;
+      if (o) { o.textContent = e.target.value; o.classList.remove('unset'); }
+    }
+    if (/^t[123]-skip$/.test(e.target.id) && e.target.checked) {
+      var sid = e.target.id.replace('-skip', ''), so = document.querySelector('output[for="' + sid + '"]');
+      document.getElementById(sid).value = 3;
+      if (so) { so.textContent = '–'; so.classList.add('unset'); }
     }
     updatePosition();
   });
@@ -350,44 +363,48 @@ footer{color:var(--muted);font-size:13px;text-align:center}
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    var t1 = Number(val('t1') || document.getElementById('t1').value);
-    var t2 = Number(document.getElementById('t2').value);
-    var t3 = Number(document.getElementById('t3').value);
+    function slider(id, labels){
+      if (document.getElementById(id + '-skip').checked) return 'Not answered';
+      var n = Number(document.getElementById(id).value);
+      return labels[n - 1] + ' (' + n + '/5)';
+    }
+    var NA = 'Not answered';
+    var comps = [val('c1'), val('c2'), val('c3')].filter(Boolean).join(', ');
 
     var lines = [
       'BRAND STRATEGY BRIEF',
       '====================',
-      'Client: ' + (client || '(not given)'),
+      'Client: ' + (client || '(none)'),
       '',
       '1. THE BUSINESS',
-      'Name: ' + text(val('biz'), '(not given)'),
-      'What we sell: ' + text(val('sells'), '(not given)'),
-      'Why it started: ' + text(val('why'), '(not given)'),
+      'Name: ' + text(val('biz'), NA),
+      'What we sell: ' + text(val('sells'), NA),
+      'Why it started: ' + text(val('why'), NA),
       '',
       '2. CUSTOMERS',
-      'Ideal customer: ' + text(val('who'), '(not given)'),
-      'Not for: ' + text(val('notfor'), '(not given)'),
-      'Why they choose us: ' + text(val('reason'), '(not given)'),
+      'Ideal customer: ' + text(val('who'), NA),
+      'Not for: ' + text(val('notfor'), NA),
+      'Why they choose us: ' + text(val('reason'), NA),
       '',
       '3. COMPETITORS',
-      'Competitors: ' + [val('c1'), val('c2'), val('c3')].filter(Boolean).join(', ') || '(not given)',
-      'What they all sound like: ' + text(val('sameas'), '(not given)'),
+      'Competitors: ' + text(comps, NA),
+      'What they all sound like: ' + text(val('sameas'), NA),
       '',
       '4. POSITIONING',
       'For ' + text(val('p-who'), '[who]') + ', ' + text(val('biz'), '[name]') + ' is the ' + text(val('p-cat'), '[category]') + ' that ' + text(val('p-benefit'), '[benefit]') + ', because ' + text(val('p-proof'), '[proof]') + '.',
       '',
       '5. VOICE AND TONE',
-      'Formal to casual: ' + tone[t1 - 1] + ' (' + t1 + '/5)',
-      'Serious to playful: ' + seriousTone[t2 - 1] + ' (' + t2 + '/5)',
-      'Premium to accessible: ' + premium[t3 - 1] + ' (' + t3 + '/5)',
-      'Should feel like: ' + text(val('words-yes'), '(not given)'),
-      'Must never feel like: ' + text(val('words-no'), '(not given)'),
-      'Phrases to own: ' + text(val('say'), '(not given)'),
-      'Phrases to avoid: ' + text(val('avoid'), '(not given)'),
+      'Formal to casual: ' + slider('t1', tone),
+      'Serious to playful: ' + slider('t2', seriousTone),
+      'Premium to accessible: ' + slider('t3', premium),
+      'Should feel like: ' + text(val('words-yes'), NA),
+      'Must never feel like: ' + text(val('words-no'), NA),
+      'Phrases to own: ' + text(val('say'), NA),
+      'Phrases to avoid: ' + text(val('avoid'), NA),
       '',
       '6. GOALS',
-      '12-month goal: ' + text(val('goal'), '(not given)'),
-      'Biggest blocker: ' + text(val('block'), '(not given)')
+      '12-month goal: ' + text(val('goal'), NA),
+      'Biggest blocker: ' + text(val('block'), NA)
     ];
 
     brief.value = lines.join('\n');
