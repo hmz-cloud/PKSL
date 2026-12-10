@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Salah Elamin — CV — IT Support (Low Current, ERP, CCTV, Networking)</title>
+<style>
+  /*
+    Typography system (one family, strong contrast):
+      Cairo only — Regular 400 for reading, Bold 700 for structure (one weight skipped), Light 300 for the tagline.
+      Size scale built on doubling/halving from a 10pt body:
+        name 30pt (3x) · tagline 15pt (half the name) · body 10pt · labels 10pt caps-spaced.
+      Everything flush left on one vertical axis; no justified text; hairline rules group sections.
+  */
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-300.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Cairo"; src: url("fonts/Cairo-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+  :root {
+    --ink: #1b2330;        /* body text */
+    --navy: #1f3a5f;       /* restrained accent */
+    --slate: #5b6676;      /* secondary info: dates, places */
+    --rule: #cfd6df;       /* hairlines */
+    --body: 10pt;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: #eef1f4;
+    color: var(--ink);
+    font-family: "Cairo", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400;
+    font-size: var(--body);
+    line-height: 1.5;
+    font-kerning: normal;
+    font-variant-numeric: lining-nums;
+    text-rendering: optimizeLegibility;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 12mm auto;
+    padding: 20mm 22mm 20mm;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(20, 30, 45, .08), 0 8px 24px rgba(20, 30, 45, .06);
+  }
+
+  /* ---------- Header ---------- */
+  header { margin-bottom: 7mm; }
+
+  h1 {
+    margin: 0;
+    font-size: 30pt;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+  }
+
+  .headline {
+    margin: 1.5mm 0 0;
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .contact {
+    margin: 3mm 0 0;
+    color: var(--ink);
+  }
+  .contact a { color: inherit; text-decoration: none; }
+  .contact .sep { color: var(--rule); padding: 0 0.5em; }
+
+  .tagline {
+    margin: 6mm 0 0;
+    max-width: 150mm;
+    font-size: 15pt;
+    font-weight: 300;
+    line-height: 1.35;
+    color: var(--navy);
+    text-wrap: balance;
+  }
+
+  /* ---------- Sections ---------- */
+  section {
+    border-top: 0.75pt solid var(--rule);
+    padding-top: 4mm;
+    margin-top: 6mm;
+  }
+
+  h2 {
+    margin: 0 0 2.5mm;
+    font-size: 10pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    break-after: avoid;
+  }
+
+  p { margin: 0; text-wrap: pretty; }
+
+  .employer {
+    margin: 0 0 3mm;
+    font-weight: 700;
+  }
+  .employer .place { font-weight: 400; color: var(--slate); }
+
+  .role {
+    margin: 0 0 4mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .role:last-child, .item:last-child { margin-bottom: 0; }
+
+  h3 {
+    margin: 0 0 1mm;
+    font-size: 11pt;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    break-after: avoid;
+  }
+
+  .meta {
+    margin: 0 0 1.5mm;
+    font-size: 9.5pt;
+    color: var(--slate);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0 0 0 1.2em;
+    list-style: none;
+  }
+  li {
+    position: relative;
+    margin: 0 0 0.75mm;
+    font-size: 10pt;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  li::before {
+    content: "–";
+    position: absolute;
+    left: -1.1em;
+    color: var(--slate);
+  }
+
+  .skills { break-inside: avoid; page-break-inside: avoid; }
+  .skills p { margin: 0 0 1.5mm; font-size: 10pt; line-height: 1.5; }
+  .skills p:last-child { margin-bottom: 0; }
+  .label { font-weight: 700; }
+
+  .item {
+    margin: 0 0 3mm;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .note { font-size: 9.5pt; color: var(--slate); margin-top: 0.5mm; }
+
+  /* ---------- Print ---------- */
+  @page { size: A4; margin: 18mm 22mm 18mm; }
+
+  @media print {
+    body { background: #fff; }
+    .page {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+      min-height: auto;
+    }
+    a { color: inherit; text-decoration: none; }
+    h2, h3 { break-after: avoid; page-break-after: avoid; }
+    section { break-inside: auto; }
+  }
+
+  @media screen and (max-width: 230mm) {
+    .page { width: auto; min-height: 0; margin: 0; padding: 10mm 7mm; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header>
+    <h1>Salah Elamin</h1>
+    <p class="headline">IT Support · Low Current, ERP &amp; CCTV · Networking</p>
+    <p class="contact">
+      Riyadh, Saudi Arabia<span class="sep" aria-hidden="true">|</span><a href="tel:+966538917030">0538917030</a><span class="sep" aria-hidden="true">|</span><a href="mailto:salah.hassan.altom@gmail.com">salah.hassan.altom@gmail.com</a>
+    </p>
+    <p class="tagline">Where commercial operations meet dependable IT—keeping systems, teams, and supply workflows moving without friction.</p>
+  </header>
+
+  <section>
+    <h2>Objective</h2>
+    <p>To bridge practical business operations with hands-on IT, network, and low-current infrastructure—bringing ten years of Abdulrahman Algosaibi General Trading (GTC) experience into a role where reliability, cross-team alignment, and fast troubleshooting directly support organizational performance.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <p class="employer">Abdulrahman Algosaibi General Trading (GTC) <span class="place">— HQ Riyadh, Saudi Arabia</span></p>
+
+    <div class="role">
+      <h3>IT Support — Low Current, ERP &amp; CCTV</h3>
+      <p class="meta">July 2022 – May 2026</p>
+      <ul>
+        <li>Provided IT support covering low-current systems, ERP system workflows, and end users across IT units within the department.</li>
+        <li>Delivered technical support for CCTV business operations in coordination with internal IT teams.</li>
+        <li>Troubleshot hardware, software, and system issues to keep daily department operations running smoothly.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <h3>IT Support — Endpoints, Networking &amp; Attendance System</h3>
+      <p class="meta">January 2018 – July 2022</p>
+      <ul>
+        <li>Supported endpoints and local networking across GTC headquarters in Riyadh.</li>
+        <li>Set up, configured, and maintained the attendance system to support accurate time tracking.</li>
+        <li>Assisted users with daily technical requests and routine system maintenance.</li>
+      </ul>
+    </div>
+
+    <div class="role">
+      <h3>Purchasing Coordinator</h3>
+      <p class="meta">May 2016 – January 2018</p>
+      <ul>
+        <li>Coordinated purchasing activities and followed up on receivables and invoices with Supply Chain Management (SCM) leadership.</li>
+        <li>Reported status and financial follow-ups to Finance to keep records clear and processes on track.</li>
+        <li>Built a practical commercial and operational background that supports clear communication across business and IT teams.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <p><span class="label">Technical &amp; IT Support:</span> Endpoints, Networking, Low Current Systems, CCTV Support, Attendance Systems, ERP System User Support</p>
+    <p><span class="label">Operations &amp; Commercial:</span> Purchasing Coordination, Receivables &amp; Invoice Follow-Up, Supply Chain Coordination, Finance Reporting</p>
+    <p><span class="label">Workplace Strengths:</span> Team Player, Fast Learner, Interpersonal Skills, Looking Forward to New Challenges</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <h3>Bachelor of Science: Computer and Information Services</h3>
+      <p class="meta">Alzaiem Alazhari University, Khartoum, Sudan · April 2014</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Training and Certifications</h2>
+    <div class="item">
+      <h3>Oracle DBA Course</h3>
+      <p class="meta">SudaCAD Academy, Khartoum, Sudan · 2014</p>
+      <p class="note">Coursework completed; certification exam not taken.</p>
+    </div>
+    <div class="item">
+      <h3>CCNA Course</h3>
+      <p class="meta">SudaCAD Academy, Khartoum, Sudan · 2013</p>
+      <p class="note">Coursework completed; certification exam not taken.</p>
+    </div>
+    <div class="item">
+      <h3>Telecommunication Course</h3>
+      <p class="meta">SudaCAD Academy, Khartoum, Sudan · 2012</p>
+    </div>
+    <div class="item">
+      <h3>Network Design and Administration</h3>
+      <p class="meta">SudaCAD Academy, Khartoum, Sudan · 2011</p>
+    </div>
+    <div class="item">
+      <h3>Cambridge English Course (Midterm Level)</h3>
+      <p class="meta">SudaCAD Academy, Khartoum, Sudan · 2010 – 2011</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Volunteering &amp; Campus Activities</h2>
+    <ul>
+      <li><span class="label">Student Council, Alzaiem Alazhari University:</span> Served as Deputy for the Student Council and as Financial Secretary for the council.</li>
+      <li><span class="label">Engineering Association, Alzaiem Alazhari University:</span> Served as Cultural Secretary within the university engineering association.</li>
+      <li><span class="label">Inter-College Sports:</span> Played with college and university teams in basketball, volleyball, and football.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Hobbies</h2>
+    <p>Playing basketball, blogging, and reading poetry and books.</p>
+  </section>
+
+</main>
+</body>
+</html>
